@@ -1,0 +1,13 @@
+# Computer Graphics Lab
+
+Original COMP4046 exercises by Jethzabell Medina, with a responsive directory linking all six Canvas and WebGL demos.
+
+From the repository root:
+
+    python -m http.server 8000 --bind 127.0.0.1
+
+Open http://127.0.0.1:8000/. Use HTTP rather than opening the HTML file directly: some demos load images or models as separate resources. The legacy 3D demos require WebGL; use a keyboard for the maze. The image-processing pages still use their original Bootstrap and jQuery navigation.
+
+Check local links, same-page anchors, and case-sensitive asset names:
+
+    python check_assets.py
