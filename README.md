@@ -11,3 +11,5 @@ Open http://127.0.0.1:8000/. Use HTTP rather than opening the HTML file directly
 Check local links, same-page anchors, and case-sensitive asset names:
 
     python check_assets.py
+
+Maze controls use keyboard focus (Tab or click), with buttons for camera/goal. Run keyboard regression tests with node --test maze-controls.test.cjs.
