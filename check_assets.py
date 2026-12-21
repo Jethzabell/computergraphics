@@ -25,6 +25,10 @@ def verify(path):
         if url.path:
             target = path.parent
             for piece in Path(url.path).parts:
+                if piece == '..':
+                    target = target.parent
+                    assert target.is_relative_to(root), (path, ref)
+                    continue
                 assert piece in {p.name for p in target.iterdir()}, (path, ref, piece)
                 target /= piece
         elif url.fragment:

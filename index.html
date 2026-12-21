@@ -10,7 +10,7 @@
 		<!--[if lt IE 9]>
 			<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
 		<![endif]-->
-		<script type="text/javascript" src="js/dat.gui.js"></script>
+		<script type="text/javascript" src="vendor/lil-gui-0.21.0.umd.min.js"></script>
 		<link href="css/styles.css" rel="stylesheet">
 	</head>
 	
@@ -117,7 +117,7 @@
 		//using dat.GUI.js
 		function initGUI() 
 		{
-			gui = new dat.GUI({ autoPlace: false });
+			gui = new lil.GUI({ autoPlace: false });
 			
 			gui.add(text,'Questions');
 			gui.add(colorR, 'q1Red').min(0).max(+255).onChange(rComponent);

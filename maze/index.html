@@ -12,7 +12,7 @@
 <script type="text/javascript" src="js/loaders/OBJMTLLoader.js"></script>
 <script type="text/javascript" src="js/loaders/OBJLoader.js"></script>
 		
-<script type="text/javascript" src="js/libs/dat.gui.min.js"></script>
+<script type="text/javascript" src="../vendor/lil-gui-0.21.0.umd.min.js"></script>
 
 <script type="text/javascript" src="js/maze-utils.js"></script>
 <script src="js/maze-controls.js"></script>
@@ -31,7 +31,7 @@
     }
     var gui;
     function initGUI() {
-        gui = new dat.GUI({ autoPlace: true })
+        gui = new lil.GUI({ autoPlace: true })
 
         gui.add(params, 'az0').min(-180).max(+180).listen();
         gui.add(params, 'el0').min(-90).max(+90).listen();

@@ -37,4 +37,3 @@ test('one-shot shortcuts ignore repeat, modifiers and unrelated keys', () => {
     emit(canvas, 'keydown', { code: 'KeyC' });
     assert.deepEqual(calls, ['camera', 'goal']);
 });
-

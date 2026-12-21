@@ -33,4 +33,3 @@
     if (typeof module === 'object' && module.exports) module.exports = bind;
     else root.bindMazeControls = bind;
 }(globalThis));
-

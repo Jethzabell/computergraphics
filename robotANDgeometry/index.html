@@ -3,8 +3,9 @@
 		<title>HTML5 Canvas &mdash; Basic Geometry</title>
 		<meta http-equiv="content-type" content="text/html; charset=UTF8">
 
-		<script type="text/javascript" src="dat.gui.js"></script>
-		<script type="text/javascript" src="gl-matrix.js"></script>
+		<script type="text/javascript" src="../vendor/lil-gui-0.21.0.umd.min.js"></script>
+		<script type="text/javascript" src="../vendor/gl-matrix-3.4.4.min.js"></script>
+<script>const { mat3, mat4, vec3 } = glMatrix;</script>
 
 		<style>
 			canvas {border: solid 1px black;}
@@ -67,7 +68,7 @@
 			positions[8] = vertex.v8;
 		}*/
 		function initGUI() {
-			gui = new dat.GUI({ autoPlace: false });
+			gui = new lil.GUI({ autoPlace: false });
 
 			gui.add(params, 'x0').min(0).max(N).onChange(drawAll);
 			gui.add(params, 'y0').min(0).max(N).onChange(drawAll);
@@ -77,7 +78,7 @@
 			parent.appendChild(gui.domElement);
 		}		
 		function initGUI2() {
-			gui2 = new dat.GUI({ autoPlace: false });
+			gui2 = new lil.GUI({ autoPlace: false });
 			gui2.add(matrix, 'M0').min(-4).max(4).onChange(drawAll);
 			gui2.add(matrix, 'shearY').min(-4).max(4).onChange(drawAll);
 			gui2.add(matrix, 'M2').min(-4).max(4).onChange(drawAll);
@@ -207,7 +208,7 @@
 		}
 		//Q4
 		
-		mat3.toHTML = function(m) {
+		function matrixToHTML(m) {
 			var str = '<table class="matrixTable"><tbody>'
 			
 			str += '<tr><td>'+matrix.M0.toFixed(2)+'</td><td>'+matrix.shearX.toFixed(2)+'</td><td>'+matrix.TrX.toFixed(2)+'</td></tr>';
@@ -310,7 +311,7 @@
 			//setInterval(drawMarker, 10);
 			
 			matElem = document.getElementById('mat')
-			matElem.innerHTML = 'M = '+mat3.toHTML(M)
+			matElem.innerHTML = 'M = '+matrixToHTML(M)
 			console.log(M)
 		}
 
@@ -364,4 +365,4 @@
 		<button onclick="Clear_image();">Bonus: Clear Image</button>
 		<a href="robot.html"><button>Part 2 Robot</button></a>
 	</body>
-</html>   
+</html>
