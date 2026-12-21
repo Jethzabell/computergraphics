@@ -5,12 +5,12 @@
 		<meta charset="utf-8">
 		<title>Jethzabell | WebGL</title>
 		<meta name="generator" content="Bootply" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<link href="css/bootstrap.min.css" rel="stylesheet">
 		<!--[if lt IE 9]>
 			<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
 		<![endif]-->
-		<script type="text/javascript" src="js/dat.gui.js"></script>
+		<script type="text/javascript" src="vendor/lil-gui-0.21.0.umd.min.js"></script>
 		<link href="css/styles.css" rel="stylesheet">
 	</head>
 	
@@ -117,7 +117,7 @@
 		//using dat.GUI.js
 		function initGUI() 
 		{
-			gui = new dat.GUI({ autoPlace: false });
+			gui = new lil.GUI({ autoPlace: false });
 			
 			gui.add(text,'Questions');
 			gui.add(colorR, 'q1Red').min(0).max(+255).onChange(rComponent);
@@ -178,6 +178,21 @@
 	</script>
 	
 	<body onload="start();">
+<section class="demo-gallery" aria-labelledby="demo-title">
+  <h1 id="demo-title">Computer Graphics Lab</h1>
+  <p>Six interactive Canvas and WebGL exercises by Jethzabell Medina.</p>
+  <nav aria-label="Graphics demos">
+    <ul>
+      <li><a href="#image-processing">Image processing I</a><p>Color, threshold, and brightness controls.</p></li>
+      <li><a href="segunda.html">Image processing II</a><p>More pixel-level filters and operations.</p></li>
+      <li><a href="tercera.html">Image processing III</a><p>Combine images with chroma key.</p></li>
+      <li><a href="robotANDgeometry/index.html">Matrix transformations</a><p>Explore geometry and transformation controls.</p></li>
+      <li><a href="robotANDgeometry/robot.html">Robot arm</a><p>Control an articulated WebGL model.</p></li>
+      <li><a href="maze/index.html">3D maze</a><p>Focus the canvas and navigate with arrow keys.</p></li>
+    </ul>
+  </nav>
+</section>
+<div id="image-processing" tabindex="-1" aria-label="Image processing examples"></div>
 		<nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
 			<div class="container-fluid">
 				<div class="navbar-header">

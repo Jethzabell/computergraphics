@@ -5,16 +5,17 @@
 <meta http-AZv="content-type" content="text/html; charset=ISO-8859-1">
 
 <!-- <script type="text/javascript" src="glMatrix-0.9.5.min.js"></script> -->
-<script type="text/javascript" src="gl-matrix.js"></script>
-<script type="text/javascript" src="webgl	-utils.js"></script>
+<script type="text/javascript" src="../vendor/gl-matrix-3.4.4.min.js"></script>
+<script>const { mat3, mat4, vec3 } = glMatrix;</script>
+<script type="text/javascript" src="webgl-utils.js"></script>
 <script type="text/javascript" src="shader-utils.js"></script>
-<script type="text/javascript" src="dat.gui.js"></script>
+<script type="text/javascript" src="../vendor/lil-gui-0.21.0.umd.min.js"></script>
 
 <script type="text/javascript" src="XYZAxis.js"></script>
 <script type="text/javascript" src="cubo.js"></script>
 <script type="text/javascript" src="cubow.js"></script>
 <script type="text/javascript" src="rectangulo.js"></script>
-<script type="text/javascript" src="rectanguloW.js"></script>
+<script type="text/javascript" src="rectangulow.js"></script>
 <script type="text/javascript" src="PlaneMesh.js"></script>
 <script type="text/javascript" src="SurfMesh.js"></script>
 
@@ -95,7 +96,7 @@ function degToRad(degrees) {
 	var gui;
 function initGUI() 
 {
-    gui = new dat.GUI({ autoPlace: true });
+    gui = new lil.GUI({ autoPlace: true });
 
     var f = gui.addFolder('Camera intrinsic')
     f.add(params, 'fov').min(10).max(120)

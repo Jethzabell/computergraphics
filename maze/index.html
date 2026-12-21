@@ -12,9 +12,10 @@
 <script type="text/javascript" src="js/loaders/OBJMTLLoader.js"></script>
 <script type="text/javascript" src="js/loaders/OBJLoader.js"></script>
 		
-<script type="text/javascript" src="js/libs/dat.gui.min.js"></script>
+<script type="text/javascript" src="../vendor/lil-gui-0.21.0.umd.min.js"></script>
 
 <script type="text/javascript" src="js/maze-utils.js"></script>
+<script src="js/maze-controls.js"></script>
 
 <style>
     canvas {border: solid 1px black;}
@@ -30,7 +31,7 @@
     }
     var gui;
     function initGUI() {
-        gui = new dat.GUI({ autoPlace: true })
+        gui = new lil.GUI({ autoPlace: true })
 
         gui.add(params, 'az0').min(-180).max(+180).listen();
         gui.add(params, 'el0').min(-90).max(+90).listen();
@@ -39,50 +40,20 @@
 
     // Keyboard controls
     var currentlyPressedKeys = {};
-    
-    function initKeyboard(canvas, onKeyDown, onKeyUp) {
-        // add tabindex attribute to canvas to allow it getting keyboard focus
-        // Same as declaring <canvas tag='webgl-canvas' tabindex='1'></canvas> in HTML
-        canvas.setAttribute('tabindex',1);
-        // Give focus to canvas by default and each time mouse enters 
-        // to improve user experience by handling keyboard out of the box
-        canvas.focus();
-        canvas.onmouseenter = (function () {canvas.focus()});
-        //canvas.onmouseleave = (function () {canvas.blur()});
-        
-        canvas.onkeydown = handleKeyDown;
-        canvas.onkeyup = handleKeyUp;
-    }
-    function handleKeyDown(event) {
-        var keyCode = event.keyCode;
-        currentlyPressedKeys[keyCode] = true;
-        
-        // Display pressed keys for debugging. Comment if too verbose
-        console.log('KeyDown: keycode = '+keyCode.toString());
-        
-        if (keyCode == 37 || keyCode == 38 || keyCode == 39 || keyCode == 40) {
-            // Arrow keys: prevent default handling (i.e. avoid scrolling)
-            event.preventDefault();
-            // Arrows are handled using polling in handleKeys
-        } else if (keyCode == 86) {
-            // Change current camera
-            cameraId = (cameraId+1)%3
-            camera = cameras[cameraId]
-            console.log('cameraId = '+cameraId.toString()+", camera = ",cameras[cameraId])
-            //var messagebox = document.getElementById("messagebox");
-            messagebox.innerHTML = 'Camera '+cameraId
+    function initKeyboard(canvas) {
+        var messagebox = document.getElementById("messagebox");
+        function switchCamera() {
+            cameraId = (cameraId + 1) % cameras.length;
+            camera = cameras[cameraId];
+            messagebox.textContent = 'Camera ' + cameraId;
         }
-        if (keyCode == 67) {
-            // Check victory
-			if((maze.goal.x == Math.floor(posx)) && (maze.goal.y == Math.floor(posy))){
-					alert("You find the end");
-				}
-			else 
-				alert("KEEP GOING");
+        function checkGoal() {
+            messagebox.textContent = maze.goal.x === Math.floor(posx) &&
+                maze.goal.y === Math.floor(posy) ? 'You found the exit!' : 'Keep going.';
         }
-    }
-    function handleKeyUp(event) {
-        currentlyPressedKeys[event.keyCode] = false;
+        currentlyPressedKeys = bindMazeControls(canvas, window, { camera: switchCamera, goal: checkGoal });
+        document.getElementById('switch-camera').addEventListener('click', switchCamera);
+        document.getElementById('check-goal').addEventListener('click', checkGoal);
     }
     function handleKeys() {
         /* Camera 0 controls */
@@ -555,15 +526,16 @@
 </script>
 
 
-</head>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>canvas { max-width: 100%; height: auto; } canvas:focus-visible { outline: 3px solid #275d9f; }</style></head>
 
 
 <body onload="webGLStart();">
 
-    <canvas id="canvas" width="512" height="512"></canvas>
+    <canvas id="canvas" width="512" height="512" tabindex="0" aria-label="3D maze" aria-describedby="maze-help">This demo requires canvas and WebGL.</canvas>
     <br/>
-    <div id="messagebox">---</div>
-    <div>Memo:<br>cameras[0] controls: IJKL for elevation/azimuth, UO for distance to target
+    <div role="group" aria-label="Maze actions"><button type="button" id="switch-camera">Switch camera</button> <button type="button" id="check-goal">Check goal</button></div>
+    <div id="messagebox" role="status">Camera 0</div>
+    <div id="maze-help">Click or tab to the maze to use keyboard controls.<br>cameras[0] controls: IJKL for elevation/azimuth, UO for distance to target
     <br>Hero/cameras[1] controls: arrow keys
     <br>cameras[2] controls: none
     <br>Switch between cameras using 'V'

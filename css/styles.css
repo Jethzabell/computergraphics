@@ -75,3 +75,13 @@ footer {
 .main .page-header {
   margin-top: 0;
 }
+
+/* Demo directory: responsive and usable without Bootstrap JavaScript. */
+.demo-gallery { max-width: 960px; margin: 70px auto 24px; padding: 24px; background: #f5f8fc; color: #18233a; border-radius: 12px; }
+.demo-gallery h1 { margin-top: 0; }
+.demo-gallery ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; list-style: none; padding: 0; margin: 16px 0 0; }
+.demo-gallery li { padding: 14px; border: 1px solid #c5d2e4; border-radius: 8px; background: #fff; }
+.demo-gallery a { color: #18457a; font-weight: 700; text-decoration: underline; }
+.demo-gallery a:focus-visible { outline: 3px solid #1b5fb1; outline-offset: 3px; }
+.demo-gallery p { margin: 6px 0 0; }
+#image-processing { scroll-margin-top: 65px; }
