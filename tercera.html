@@ -126,7 +126,14 @@
 		
 		function start() {
         initCanvas();
-        imageObj1.onload = doProcessing;
+        function drawWhenReady() {
+            if (imageObj1.naturalWidth && imageObj3.naturalWidth) doProcessing();
+        }
+        function showLoadError() {
+            document.getElementById('chroma-status').textContent = 'An image could not be loaded. Refresh the page to retry.';
+        }
+        imageObj1.onload = imageObj3.onload = drawWhenReady;
+        imageObj1.onerror = imageObj3.onerror = showLoadError;
         imageObj1.src = 'img/ninaG.jpg';
 		imageObj3.src = 'img/background.jpg';
     }
@@ -206,7 +213,7 @@
 								<div class="row placeholders">
 									<div class="col-sm-6 placeholder text-center">
 										<h4>Using the mask</h4>
-										<canvas id="canvasChroma" width="300" height="250"></canvas>
+										<p id="chroma-status" role="status"></p><canvas id="canvasChroma" width="300" height="250"></canvas>
 									</div>
 								</div>
 					</section> <!--Question #2 -->	
